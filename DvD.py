@@ -21,7 +21,7 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-    
+            
     L_edge = rect_pos.x
     R_edge = rect_pos.x + width
     B_edge = rect_pos.y + height

@@ -2,7 +2,7 @@ import pygame
 import random
 
 pygame.init()
-screen = pygame.display.set_mode((800, 800))
+screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("Snake")
 clock = pygame.time.Clock()
 
@@ -13,6 +13,7 @@ s_width = 50
 first_head = 50
 width = 50
 height = 50
+radius = 20
 
 #add bg here
 #def img snake
@@ -45,8 +46,11 @@ while running:
     a_right = apple_pos.x - width
     a_bot = apple_pos.y - height
     
+    if a_bot >= s_top and a_right >= s_left and a_left <= s_right:
+        apple_pos.y = random.randint(50, 750)
+        apple_pos.x = random.randint(50, 750)
     color = ("cyan")
-    screen.blit()
-    pygame.draw.rect(color, (int(snake_pos.x), int(snake_pos.y), s_width, first_head))
+    pygame.draw.circle(screen, color, (int(apple_pos.x), int(apple_pos.y)), radius)
+    pygame.draw.rect(screen, color, (int(snake_pos.x), int(snake_pos.y), s_width, first_head))
     pygame.display.flip()
 pygame.quit()
